@@ -1,0 +1,11 @@
+export default function manifest() {
+  return {
+    name: 'SNERITH ENGINEERS Attendance', short_name: 'SNERITH', description: 'Attendance and vouchers',
+    start_url: '/', display: 'standalone', background_color: '#232D73', theme_color: '#232D73',
+    icons: [
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ]
+  };
+}

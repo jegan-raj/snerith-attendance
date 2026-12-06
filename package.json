@@ -1,0 +1,30 @@
+{
+  "name": "snerith-attendance",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "bcryptjs": "^3.0.3",
+    "exceljs": "^4.4.0",
+    "jose": "^6.2.19",
+    "next": "^14.2.35",
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "description": "SNERITH ENGINEERS attendance and vouchers (React / Next.js + Supabase)"
+}

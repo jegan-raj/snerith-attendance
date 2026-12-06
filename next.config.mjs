@@ -1,0 +1,8 @@
+/** @type {import('next').NextConfig} */
+export default {
+  poweredByHeader: false,
+  experimental: { serverComponentsExternalPackages: ['pg', 'exceljs', 'nodemailer', 'bcryptjs', '@electric-sql/pglite'] },
+  headers: async () => [{ source: '/(.*)', headers: [
+    { key: 'X-Frame-Options', value: 'DENY' }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'same-origin' }
+  ] }]
+};
