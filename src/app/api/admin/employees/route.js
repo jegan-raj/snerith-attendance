@@ -4,7 +4,10 @@ import { saveEmployee, removeEmployee, resetPassword } from '@/lib/employees';
 
 export const POST = route(async ({ body }) => {
   if (body.action === 'save') {
-    return { ok: true, ...(await saveEmployee(body)) };
+    return {
+      ok: true,
+      ...(await saveEmployee(body))
+    };
   }
 
   if (body.action === 'remove') {
@@ -13,7 +16,7 @@ export const POST = route(async ({ body }) => {
   }
 
   if (body.action === 'reset') {
-    await resetPassword(body.empId, body.password);
+    await resetPassword(body.empId, body.birthYear);
     return { ok: true };
   }
 
