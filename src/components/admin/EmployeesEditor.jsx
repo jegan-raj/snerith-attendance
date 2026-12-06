@@ -20,14 +20,29 @@ export default function EmployeesEditor({ employees }) {
     role: '',
     email: '',
     status: 'Active',
-    password: ''
+    birthYear: ''
   };
 
   const set = k => e =>
     setEdit(s => ({ ...s, [k]: e.target.value }));
 
+  const isExisting = edit =>
+    employees.some(x => x.empId === edit?.empId);
+
   async function save(e) {
     e.preventDefault();
+
+    const existing = isExisting(edit);
+
+    if (!existing && !edit.birthYear) {
+      toast('Enter the employee birth year.');
+      return;
+    }
+
+    if (edit.birthYear && !/^\d{4}$/.test(edit.birthYear)) {
+      toast('Birth year must contain exactly 4 digits.');
+      return;
+    }
 
     const r = await run(() =>
       post('/api/admin/employees', {
@@ -42,8 +57,8 @@ export default function EmployeesEditor({ employees }) {
 
       toast(
         r.isNew
-          ? `Employee ${r.empId} created. They can log in directly.`
-          : 'Employee saved successfully.',
+          ? `Employee ${r.empId} created successfully.`
+          : 'Employee details updated successfully.',
         { ms: 4000 }
       );
     }
@@ -53,8 +68,8 @@ export default function EmployeesEditor({ employees }) {
     const a = ask;
     if (!a) return;
 
-    if (a.action === 'reset' && a.password.length < 6) {
-      toast('Password must be at least 6 characters.');
+    if (a.action === 'reset' && !/^\d{4}$/.test(a.birthYear || '')) {
+      toast('Enter a valid 4-digit birth year.');
       return;
     }
 
@@ -64,13 +79,13 @@ export default function EmployeesEditor({ employees }) {
     };
 
     if (a.action === 'reset') {
-      payload.password = a.password;
+      payload.birthYear = a.birthYear;
     }
 
     const r = await run(
       () => post('/api/admin/employees', payload),
       a.action === 'reset'
-        ? `Password updated for ${a.e.name}`
+        ? `PIN updated for ${a.e.name}`
         : `${a.e.name} removed`
     );
 
@@ -117,7 +132,7 @@ export default function EmployeesEditor({ employees }) {
                 <td>{e.department}</td>
                 <td>{e.role}</td>
                 <td>
-                  <Chip s={e.activated ? 'Activated' : 'Not activated'} />
+                  <Chip s={e.activated ? 'PIN assigned' : 'PIN not assigned'} />
                 </td>
                 <td>
                   <Chip s={e.status} />
@@ -128,7 +143,7 @@ export default function EmployeesEditor({ employees }) {
                     <button
                       className="btn sm"
                       onClick={() =>
-                        setEdit({ ...e, password: '' })
+                        setEdit({ ...e, birthYear: '' })
                       }
                     >
                       Edit
@@ -140,11 +155,11 @@ export default function EmployeesEditor({ employees }) {
                         setAsk({
                           action: 'reset',
                           e,
-                          password: ''
+                          birthYear: ''
                         })
                       }
                     >
-                      Set password
+                      Reset PIN
                     </button>
 
                     <button
@@ -175,9 +190,7 @@ export default function EmployeesEditor({ employees }) {
         {edit && (
           <form onSubmit={save}>
             <h2>
-              {edit.name && edit.empId
-                ? 'Edit employee'
-                : 'Add employee'}
+              {isExisting(edit) ? 'Edit employee' : 'Add employee'}
             </h2>
 
             <label className="l">Employee ID</label>
@@ -221,24 +234,25 @@ export default function EmployeesEditor({ employees }) {
               required
             />
 
-            <label className="l">Password</label>
+            <label className="l">Birth Year (Login PIN)</label>
             <input
-              type="password"
-              value={edit.password || ''}
-              onChange={set('password')}
-              minLength={6}
-              maxLength={64}
-              required={!employees.some(x => x.empId === edit.empId)}
-              autoComplete="new-password"
+              type="text"
+              inputMode="numeric"
+              value={edit.birthYear}
+              onChange={set('birthYear')}
+              maxLength={4}
+              pattern="[0-9]{4}"
+              required={!isExisting(edit)}
               placeholder={
-                employees.some(x => x.empId === edit.empId)
-                  ? 'Leave blank to keep current password'
-                  : 'Create employee password'
+                isExisting(edit)
+                  ? 'Leave blank to keep current PIN'
+                  : 'Example: 2002'
               }
             />
 
             <small>
-              Minimum 6 characters. Passwords are securely hashed before saving.
+              Enter the employee's birth year (YYYY). It will be securely
+              hashed and used as their login PIN.
             </small>
 
             <label className="l">Status</label>
@@ -272,29 +286,29 @@ export default function EmployeesEditor({ employees }) {
           <>
             <h2>
               {ask.action === 'reset'
-                ? `Set password for ${ask.e.name}`
+                ? `Reset PIN for ${ask.e.name}`
                 : `Remove ${ask.e.name}?`}
             </h2>
 
             {ask.action === 'reset' ? (
               <>
                 <p style={{ color: 'var(--mute)' }}>
-                  Enter a new password. The employee can use it immediately
-                  with their existing Employee ID.
+                  Enter the employee's new birth year. Their previous PIN
+                  will stop working immediately.
                 </p>
 
-                <label className="l">New password</label>
+                <label className="l">New Birth Year (YYYY)</label>
                 <input
-                  type="password"
-                  value={ask.password}
-                  minLength={6}
-                  maxLength={64}
-                  autoComplete="new-password"
-                  placeholder="Enter new password"
+                  type="text"
+                  inputMode="numeric"
+                  value={ask.birthYear}
+                  maxLength={4}
+                  pattern="[0-9]{4}"
+                  placeholder="Example: 2002"
                   onChange={e =>
                     setAsk(s => ({
                       ...s,
-                      password: e.target.value
+                      birthYear: e.target.value
                     }))
                   }
                 />
@@ -318,12 +332,13 @@ export default function EmployeesEditor({ employees }) {
                 className={ask.action === 'reset' ? 'btn pri' : 'btn no'}
                 loading={busy}
                 disabled={
-                  ask.action === 'reset' && ask.password.length < 6
+                  ask.action === 'reset' &&
+                  !/^\d{4}$/.test(ask.birthYear || '')
                 }
                 onClick={confirm}
               >
                 {ask.action === 'reset'
-                  ? 'Save new password'
+                  ? 'Update PIN'
                   : 'Remove employee'}
               </Btn>
             </div>
