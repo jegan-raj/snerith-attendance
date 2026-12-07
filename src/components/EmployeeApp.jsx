@@ -5,7 +5,7 @@ import Icon from './Icon';
 import { Art } from './Art';
 import { Btn, Modal, Spinner, useRun, useToast } from './ui';
 import { api, post } from '@/lib/client';
-import LeavePage from './LeavePage';
+import LeavePage from './leavePage';
 
 const IST = { timeZone: 'Asia/Kolkata' };
 const money = n => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
