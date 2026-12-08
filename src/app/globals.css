@@ -393,6 +393,194 @@ dialog h2 { margin:0 0 14px; }
   }
 }
 
+
+
+/* ---- Admin theme: apply SNERITH navy and royal-blue palette consistently ---- */
+.admin-shell .adm-main {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(47,91,234,.09), transparent 42%),
+    linear-gradient(180deg,#EEF2FB 0%,#E9EEFA 100%);
+  min-height:100vh;
+}
+
+.admin-shell .adm-main .card {
+  background:
+    linear-gradient(135deg,rgba(47,91,234,.055),transparent 48%),
+    linear-gradient(145deg,#FFFFFF 0%,#F4F7FF 100%);
+  border:1px solid #DCE4FA;
+  box-shadow:0 8px 28px rgba(35,45,115,.10);
+}
+
+.admin-shell .adm-main .mini > div {
+  background:linear-gradient(145deg,#FFFFFF 0%,#EAF0FF 100%);
+  border:1px solid #DCE4FA;
+}
+
+.admin-shell .adm-main .tw {
+  border:1px solid #DCE4FA;
+}
+
+.admin-shell .adm-main th {
+  background:linear-gradient(90deg,#E5EBFF,#F0F4FF);
+  color:#232D73;
+}
+
+.admin-shell .adm-main .tools input:focus,
+.admin-shell .adm-main .tools select:focus,
+.admin-shell .adm-main .card input:focus,
+.admin-shell .adm-main .card select:focus,
+.admin-shell .adm-main .card textarea:focus {
+  border-color:#2F5BEA;
+  box-shadow:0 0 0 3px rgba(47,91,234,.10);
+  outline:none;
+}
+
+/* Admin leave page layout and touch-friendly actions */
+.admin-leave-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  align-items:start;
+  gap:16px;
+}
+
+.admin-leave-card {
+  min-width:0;
+}
+
+.admin-leave-request {
+  padding:16px 0;
+  border-top:1px solid var(--line);
+}
+
+.admin-leave-request-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.admin-leave-person,
+.admin-approved-info {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+}
+
+.admin-leave-person small,
+.admin-approved-info small,
+.admin-approved-info span {
+  color:var(--mute);
+  overflow-wrap:anywhere;
+}
+
+.admin-leave-type {
+  margin-top:10px;
+  font-weight:600;
+  color:var(--blue);
+}
+
+.admin-leave-reason {
+  margin:8px 0 0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.admin-leave-note {
+  margin:8px 0 0;
+  color:var(--mute);
+  overflow-wrap:anywhere;
+}
+
+.admin-leave-review {
+  margin-top:12px;
+}
+
+.admin-leave-review textarea {
+  width:100%;
+  max-width:100%;
+  resize:vertical;
+}
+
+.admin-leave-actions {
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+
+.admin-leave-actions .btn {
+  min-height:44px;
+  min-width:112px;
+  padding:10px 20px;
+}
+
+.admin-approved-leave {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px 0;
+  border-top:1px solid var(--line);
+}
+
+.admin-remove-leave {
+  flex:none;
+}
+
+@media (max-width:900px) {
+  .admin-leave-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+@media (max-width:600px) {
+  .admin-shell .adm-main {
+    padding:16px 12px 112px;
+  }
+
+  .admin-shell .adm-main .card {
+    padding:16px 14px;
+    border-radius:17px;
+  }
+
+  .admin-leave-actions {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+  }
+
+  .admin-leave-actions .btn {
+    width:100%;
+    min-width:0;
+    min-height:46px;
+    padding:10px 8px;
+    white-space:nowrap;
+  }
+
+  .admin-approved-leave {
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+
+  .admin-remove-leave {
+    width:100%;
+    min-height:42px;
+  }
+
+  .admin-shell .adm-main .top {
+    align-items:flex-start;
+  }
+}
+
+/* Keep employee leave status pills compact instead of stretching to card height. */
+.emp-side ~ .emp-main .v > .chip,
+.v > .chip {
+  align-self:flex-start;
+  flex:none;
+  white-space:nowrap;
+  margin-top:2px;
+}
+
 /* ---- print ---- */
 @media print {
   .shell > .side, .toast, .noprint, .hero, .top, .mtop { display:none !important; }
