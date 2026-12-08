@@ -298,7 +298,7 @@ dialog h2 { margin:0 0 14px; }
   .mtop b { font-size:14px; letter-spacing:.4px; }
   .top h1 { font-size:22px; }
 
-  /* Admin bottom navigation */
+  /* Admin mobile navigation: swipe horizontally, keep the original navy gradient */
   .admin-shell {
     display: block;
     min-height: 100vh;
@@ -312,17 +312,23 @@ dialog h2 { margin:0 0 14px; }
     right: 0 !important;
     width: 100% !important;
     height: auto !important;
-    min-height: 64px;
+    min-height: 70px;
     z-index: 1000;
     display: flex;
     flex-direction: row;
     align-items: stretch;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 7px 5px calc(7px + env(safe-area-inset-bottom, 0px));
-    gap: 2px;
-    background: #141E5C;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    gap: 3px;
+    background: linear-gradient(180deg,#141E5C,#232D73 55%,#2F49C2);
     box-shadow: 0 -6px 24px rgba(35,45,115,.18);
+  }
+
+  .admin-shell .adm-side::-webkit-scrollbar {
+    display: none;
   }
 
   .admin-shell .adm-side .sbrand,
@@ -333,35 +339,37 @@ dialog h2 { margin:0 0 14px; }
   .admin-shell .adm-side a,
   .admin-shell .adm-side button {
     position: relative;
-    flex: 1 0 0;
-    min-width: 0;
+    flex: 0 0 74px;
+    min-width: 74px;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 4px;
-    padding: 7px 1px;
+    padding: 7px 3px;
     font-size: 10px;
     text-align: center;
+    white-space: nowrap;
+    scroll-snap-align: start;
   }
 
   .admin-shell .adm-side a svg,
   .admin-shell .adm-side button svg {
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
   }
 
   .admin-shell .adm-side .lbl {
     flex: none;
-    font-size: 9px;
-    line-height: 1.1;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    font-size: 10px;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow-wrap: normal;
   }
 
   .admin-shell .adm-side .bdg {
     position: absolute;
     top: 1px;
-    right: 3px;
+    right: 5px;
     min-width: 16px;
     padding: 1px 4px;
     font-size: 9px;
@@ -369,7 +377,8 @@ dialog h2 { margin:0 0 14px; }
 
   .admin-shell .adm-side .logout {
     margin: 0;
-    flex: 1 0 0;
+    flex: 0 0 74px;
+    min-width: 74px;
     background: transparent;
   }
 
