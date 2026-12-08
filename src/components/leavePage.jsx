@@ -81,9 +81,7 @@ export default function LeavePage() {
   }
 
   const statusClass = status => {
-    if (status === 'Approved') return 's-approved';
-    if (status === 'Rejected') return 's-rejected';
-    return 's-pending';
+    return 's-' + status;
   };
 
   return (
