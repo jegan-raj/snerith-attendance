@@ -120,3 +120,46 @@ export const listLeaveRequests = () =>
      order by created_at desc
      limit 500`
   );
+
+
+// Admin: approve or reject a pending employee leave application.
+// Approval creates the approved leave record in the same SQL statement.
+export async function reviewLeaveRequest(id, status, adminNote = '') {
+  if (!/^[0-9a-f-]{36}$/i.test(String(id))) {
+    throw new HttpError('Invalid leave request.');
+  }
+
+  if (!['Approved', 'Rejected'].includes(status)) {
+    throw new HttpError('Choose Approve or Reject.');
+  }
+
+  const note = String(adminNote || '').trim();
+  if (note.length > 500) {
+    throw new HttpError('Admin note must be 500 characters or less.');
+  }
+
+  const rows = await q(
+    `with changed as (
+       update leave_requests
+       set status = $2, admin_note = $3
+       where id = $1::uuid and status = 'Pending'
+       returning emp_id, from_date, to_date, leave_type
+     ),
+     inserted as (
+       insert into leaves (emp_id, from_date, to_date, leave_type)
+       select emp_id, from_date, to_date, leave_type
+       from changed
+       where $2 = 'Approved'
+       returning id
+     )
+     select (select count(*) from changed)::int as changed_count,
+            (select count(*) from inserted)::int as inserted_count`,
+    [id, status, note || null]
+  );
+
+  if (!rows[0]?.changed_count) {
+    throw new HttpError('This request was already reviewed or could not be found. Refresh the page.');
+  }
+
+  return { ok: true };
+}
