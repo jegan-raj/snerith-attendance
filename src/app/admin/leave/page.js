@@ -17,7 +17,7 @@ export default async function LeavePage() {
     <>
       <Top
         title="Leave"
-        sub="Review employee applications or add leave manually. Approved leave counts as On Leave, not Absent."
+        sub="Review employee leave applications. Approved leave counts as On Leave, not Absent."
       />
       <LeaveAdmin
         leaves={leaves}
